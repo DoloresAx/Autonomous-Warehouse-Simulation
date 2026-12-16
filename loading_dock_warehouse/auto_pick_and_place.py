@@ -1412,7 +1412,8 @@ def main():
         names = ['warehouse_forklift', plan['pickup']['pallet_model'], plan['pickup']['box_model']]
         load_models = dict(pallet=plan['pickup']['pallet_model'], test_box=plan['pickup']['box_model'])
     os.environ['GZ_PARTITION'] = 'warehouse_trial_'+str(os.getpid())
-    os.environ['ROS_DOMAIN_ID'] = str(60+os.getpid()%40)
+    # os.environ['ROS_DOMAIN_ID'] = str(60+os.getpid()%40)
+    os.environ['ROS_DOMAIN5_ID'] = str(67)
     configure_dds(temp)
     graphics_env, software_rendering = dashboard_environment(args.render_backend if live_dashboard else 'system')
     headless_sensors = live_dashboard and not args.windowed_sensors
